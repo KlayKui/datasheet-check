@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>芯片手册助手 · 本地工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#183343;font:16px/1.6 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;--t:#006e65;--line:#d6e1e3}header{background:#102f40;color:white}.row,.bar,nav,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.row{justify-content:space-between}main,header>div{max-width:1330px;margin:auto;padding:0 36px}header .row{min-height:78px}header b{font-size:22px}header b:before{content:'▥';font-size:27px;color:#7ae5c3;margin-right:11px}header small{color:#c1d7e0}button,select,input,textarea{font:inherit;color:inherit;max-width:100%;background:white;border:1px solid #bacbd1;border-radius:6px;padding:8px 13px}button,select{cursor:pointer}button:hover,a:hover{color:var(--t);border-color:var(--t);text-decoration:underline}nav{gap:16px}nav button{background:transparent;color:#c1d7e0;border:0;border-radius:0;border-bottom:3px solid transparent;padding:10px 4px}nav button.on,nav button:hover{color:#91f4d2;border-color:#91f4d2;text-decoration:none}main{padding-top:27px;padding-bottom:54px}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-.7px}h2{font-size:19px}p{margin-top:6px}small,.sub{color:#506875;font-size:14px}small{display:block}a{color:var(--t);text-underline-offset:4px}section[hidden],[hidden]{display:none!important}.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:24px;margin-top:21px}.sheet,article{background:white;border:1px solid var(--line);border-radius:11px;padding:25px}aside button{display:block;border-color:transparent;text-align:left;width:100%;margin-bottom:10px;padding:16px;word-break:break-word;background:transparent}aside strong{font:700 19px/1.6 Consolas,monospace}aside button.on{background:#deefeb;border-color:#94c6bb;color:#06554f}aside button:hover{text-decoration:none;background:#e6f1f0}aside p{font-size:14px;padding:5px 12px;color:#516b77}.eyebrow{font-size:14px;font-weight:bold;color:var(--t);letter-spacing:.8px}.hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:18px 0 23px;padding:18px 22px;background:#123849;color:white;border-radius:9px}.hero div{flex:1;min-width:126px}.hero b{display:block;font:bold 32px/1.4 Consolas,monospace;color:#83efd1}.hero small{color:#d6e8ed}.hero select{color:#153544;display:block;margin-top:6px;font-weight:600}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:13px 5px;border-bottom:1px solid var(--line)}th{min-width:94px}td:last-child{text-align:right;min-width:88px}.btn,button.btn:hover{background:var(--t);color:#fff;border-color:var(--t)}.bar{margin:17px 0}.controls{margin:18px 0}.controls input[type=search]{flex:1;min-width:215px}.tags button{font-size:14px;padding:4px 10px;color:#425e6b}.tags{gap:7px}article{margin-top:12px;padding:17px 21px}article p,summary,.filename{overflow-wrap:anywhere}article p{font:15px/1.65 Consolas,"Microsoft Yahei",sans-serif}mark{background:#ffe18b;color:#423617}summary{cursor:pointer;color:var(--t);font-weight:600}pre{font:14px/1.7 Consolas,monospace;padding:18px;color:#dff7ee;background:#153845;border-radius:8px;overflow:auto}details{margin:18px 0 0}label{display:block;font-weight:600}label input,label select{font-weight:400;display:block;margin-top:5px}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px}textarea{width:100%;height:155px;font:14px/1.5 Consolas,monospace;resize:vertical;white-space:pre}input[type=file]{font-size:13px;border:none;padding:5px 0;margin-bottom:4px}input:focus,textarea:focus,button:focus-visible{outline:3px solid #69beba}#checks{margin-top:18px}.err,.ask,.ok{padding:10px 13px;border-left:4px solid;background:#f3f9f8;border-color:#008574;margin-top:8px}.err{background:#fff1e9;border-color:#c34c1b}.ask{background:#fff8de;border-color:#bb8419}#alerts{color:#87330d}#alerts:empty{display:none}.notes{margin-top:16px;padding:14px 18px;background:#e8f3f1;color:#254f54;border-radius:7px}#more{margin-top:15px}.filename{max-width:100%;font:14px/1.6 Consolas,monospace}footer{border-top:1px solid var(--line);padding-top:15px;margin-top:26px;font-size:14px;color:#546c79}
+@media(max-width:890px){header .row{padding:14px 0}main,header>div{padding-left:15px;padding-right:15px}.layout{grid-template-columns:1fr;gap:10px}aside{display:flex;gap:7px;overflow-x:auto}aside button{min-width:146px;padding:9px;flex:0 0 158px}aside p{display:none}.sheet{padding:16px}.pair{grid-template-columns:minmax(0,1fr)}nav{gap:9px}.hero{padding:13px}h1{font-size:24px}td,th{font-size:14px}td:last-child{min-width:60px}th{min-width:66px}}
+</style>
+<header><div><div class="row"><b>芯片手册助手</b><nav><button data-tab="card" class="on">参数与接线</button><button data-tab="search">跨手册检索</button><button data-tab="audit">核对网表和代码</button></nav><small id="count"></small></div></div></header>
+<main>
+<div id="alerts"></div>
+<section id="card"><div class="row"><div><h1>第一次读芯片 ID</h1><p class="sub">先确认地址脚电平，再核对器件地址、寄存器和返回值。</p></div><button id="all">检索手册　/</button></div>
+<div class="layout"><aside id="models"></aside><div class="sheet" id="facts"></div></div></section>
+<section id="search" hidden><h1>查原文，核对上下文</h1><p class="sub">空格分隔多个关键词，同一页需全部命中。可搜芯片名、寄存器名和中文常用术语。</p>
+<div class="controls"><input id="q" type="search" placeholder="例如　芯片ID、供电、上拉、0xD0、WHO_AM_I" aria-label="关键词"><select id="scope" aria-label="范围"></select></div>
+<div class="bar tags" id="tags"></div><div id="hits" class="sub"></div><div id="results"></div><button id="more" hidden>继续显示</button></section>
+<section id="audit" hidden><div class="row"><h1>按接线核对 STM32F1 读 ID 代码</h1><button id="sample">载入错址示例</button></div><p class="sub">选定裸芯片和位号，粘贴网表及读 ID 函数。程序只分析文本，不执行上传的代码。</p>
+<div class="sheet" style="margin-top:18px">
+<div class="controls" style="margin-top:0"><label>芯片<select id="device"></select></label><label>位号<input id="ref" value="U3" size="8"></label><label>读回值（可选）<input id="obs" size="14" placeholder="如 60 或 NACK"></label><small id="inputstatus"></small></div>
+<div class="pair">
+<div><label for="net">网表 · Protel2 或简单 CSV</label><input type="file" id="nf" accept=".net,.csv,.txt"><textarea id="net" spellcheck="false"></textarea></div>
+<div><label for="code">C 代码 · HAL_I2C_Mem_Read</label><input type="file" id="cf" accept=".c,.h,.txt"><textarea id="code" spellcheck="false"></textarea></div></div>
+<div class="bar"><button id="go" class="btn">运行核对</button><button id="save" disabled>导出核对报告</button><button id="clear">清空输入</button></div>
+<div id="checks" aria-live="polite"></div>
+<details><summary>格式与判断边界</summary><p>嘉立创 EDA 专业版导出 Protel2 (.net)，使用独占一行的括号、网络名和 U3-5 形式的裸芯片引脚。也可用三列 CSV，表头 ref,pin,net，pin 支持裸芯片脚号和参数卡上的功能名。转接板需按模块原理图转换。</p><p>只认可明确的地网，或与接口电源同名的直连。串联电阻、间接上拉、条件编译、跨文件变量等请人工核实。解析器支持整数字面量、简单宏和左移一位。请仅提供目标读 ID 函数及依赖常量。网名、源码匹配和手填读值均不能证明板上电平或波形。</p></details>
+</div></section>
+<footer>本地离线使用　·　把 PDF 放入「原厂手册」后双击「更新并打开」　·　版本变更需重新核对　·　工作台含已索引的手册全文，请勿直接转发。</footer></main>
+<script>
+/*__CORE__*/
+const {docs,alerts}=/*__DATA__*/;
+
+const $=s=>document.getElementById(s),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),hex=Core.hex;
+const cards=docs.filter(d=>d.profile),norm=s=>s.normalize('NFKC').toLowerCase();
+const link=(d,n,t='第 '+n+' 页')=>'<a target="_blank" rel="noopener" href="'+esc(d.url)+'#page='+n+'">'+esc(t)+' ↗</a>';
+let active=0,level=0,report='',matches=[],limit=12;
+$('count').textContent=docs.length+' 份手册  /  '+docs.reduce((s,d)=>s+d.pages.length,0)+' 页';
+$('alerts').textContent=alerts.join(' · ');
+function tab(id){for(let s of document.querySelectorAll('main section'))s.hidden=s.id!==id;
+ for(let b of document.querySelectorAll('nav button'))b.classList.toggle('on',b.dataset.tab===id);
+ if(id==='search'){$('q').focus();find()}}
+for(let b of document.querySelectorAll('nav button'))b.onclick=()=>tab(b.dataset.tab);
+function search(q,i='all'){$('scope').value=i;$('q').value=q;tab('search')}
+$('all').onclick=()=>search('');
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();search('')}});
+function download(name,body){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+function notebook(d){
+ if(!d.notes?.length)return '';
+ return '<details open><summary>核对笔记 · '+d.notes.length+'</summary>'+d.notes.map(r=>'<div class="notes"><div class="row"><b>'+esc(r.title)+'</b>'+link(d,r.page)+'</div>'+esc(r.value)+'<small>原文定位　'+esc(r.anchor)+'</small></div>').join('')+'</details>'
+}
+function render(){
+ $('models').innerHTML=docs.map((d,i)=>'<button class="'+(active===i?'on':'')+'"><strong>'+esc(d.profile?.model||d.name)+'</strong><small>'+esc(d.profile?.desc||'可检索 · 未核对')+'　'+d.pages.length+' 页</small></button>').join('')+'<p>参数卡仅适用于对应版本的裸芯片。模块上的引脚编号、上拉和稳压需另查。</p>';
+ [...$('models').querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{active=i;level=0;render()});
+ const d=docs[active],f=$('facts');
+ if(!d){f.textContent='将 PDF 放入原厂手册目录后更新。';return}
+ const p=d.profile;
+ if(!p){f.innerHTML='<h2 class="filename">'+esc(d.name)+'</h2><div class="bar"><button id="within" class="btn">在此手册内检索</button>'+link(d,1,'打开 PDF')+'</div><p>本版本尚未建立参数卡。可在 Codex 中让 $datasheet-check 核对引脚、寄存器和工作电压。</p><p class="filename">SHA-256　'+esc(d.sha)+'</p>'+notebook(d);$('within').onclick=()=>search('',active);return}
+ const a=p.addr[level],row=(label,val,page)=>'<tr><th>'+label+'</th><td>'+esc(val)+'</td><td>'+link(d,p.pg[page])+'</td></tr>';
+ f.innerHTML='<div class="row"><div><div class="eyebrow">'+esc(p.vendor)+'　/　'+esc(p.rev)+'</div><h1>'+esc(p.model)+' <small style="display:inline">'+esc(p.desc)+'</small></h1></div>'+link(d,1,'打开原厂手册')+'</div>'+
+ '<div class="hero"><div><small>地址脚 '+esc(p.select)+'</small><select id="level" aria-label="地址脚"><option>低电平</option><option>高电平</option></select></div>'+
+ [['7 位器件地址',a],['F1 HAL 形参',a*2],['ID 寄存器',p.reg],['预期读回',p.id]].map(([k,v])=>'<div><small>'+k+'</small><b>'+hex(v)+'</b></div>').join('')+'</div><table>'+
+ row('工作电压',p.voltage+'　·　'+p.io,'power')+
+ row('裸芯片脚号',Object.entries(p.pins).map(([k,v])=>k+' #'+v).join('　'),'pin')+
+ row('接口选择',p.cs+' 接 VDDIO，选择 I²C','mode')+
+ row('地址选择',p.select+' 低电平 '+hex(p.addr[0])+'，高电平 '+hex(p.addr[1]),'addr')+
+ row('首次读取','复位完成后读 '+hex(p.reg)+' 的 1 个字节，期望 '+hex(p.id),'id')+
+ row('核对提示',p.tip,p.model==='BME280'?'id':'extra')+'</table><div class="bar"><button class="btn" id="loadc">下载读 ID 示例 .c</button><button id="within">检索这份手册</button><button id="checkit">核对这款芯片</button></div>'+
+ '<small>HAL 形参由器件地址左移一位得到。示例需已初始化的 STM32F1 HAL，未接入实物。</small><details><summary>查看示例代码与版本</summary><pre>'+esc(Core.driver(p,level))+'</pre><div class="filename">'+esc(d.name)+'<br>SHA-256　'+esc(d.sha)+'</div></details>'+notebook(d);
+ $('level').selectedIndex=level;$('level').onchange=e=>{level=e.target.selectedIndex;render();$('level').focus()};
+ $('loadc').onclick=()=>download(p.model+'_'+hex(a)+'_probe.c',Core.driver(p,level));
+ $('within').onclick=()=>search('',active);
+ $('checkit').onclick=()=>{$('device').selectedIndex=cards.indexOf(d);clearInputs();tab('audit')};
+}
+const tags={'芯片ID':['who_am_i','chip_id','chip identification','device identification','device id','芯片标识'],'供电':['supply voltage','power supply','供电电压','工作电压'],'引脚':['pin description','pin-out','pin configuration','引脚'],'上拉':['pull up','pull-up','pullup','上拉'],'地址':['slave address','device address','slave add','从机地址'],'寄存器':['register map','register address map','memory map','寄存器映射'],'复位':['reset','复位'],'时序':['timing','时序'],'绝对最大值':['absolute maximum','极限参数','绝对最大']};
+$('scope').add(new Option('全部手册','all'));docs.forEach((d,i)=>$('scope').add(new Option(d.profile?.model||d.name,i)));
+for(let key of Object.keys(tags)){let b=document.createElement('button');b.textContent=key;b.onclick=()=>search(key,$('scope').value);$('tags').append(b)}
+const normPages=docs.map(d=>d.pages.map(norm));
+function find(){
+ const keys=$('q').value.trim().split(/\s+/).filter(Boolean).map(k=>Object.hasOwn(tags,k)?tags[k]:[norm(k)]);matches=[];limit=12;
+ docs.forEach((d,i)=>{
+   if($('scope').value!=='all'&&+$('scope').value!==i)return;
+   const name=norm(d.name+' '+(d.profile?.model||''));
+   const need=keys.filter(group=>!group.some(k=>name.includes(k)));
+   normPages[i].forEach((page,j)=>{
+     const annotation=(d.notes||[]).filter(n=>n.page===j+1).map(n=>n.title+' · '+n.value).join('  ');
+     const check=need.filter(g=>!g.some(k=>norm(annotation).includes(k)));
+     const where=check.map(g=>g.map(k=>[page.indexOf(k),k]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0])[0]);
+     if(where.some(x=>!x))return;
+     const [at,word]=where[0]||[0,''];const src=d.pages[j].normalize("NFKC")||'此页没有可检索文字，请查看原页。';
+     let begin=Math.max(0,at-80),end=at+word.length+150;
+     matches.push({d,j,html:(annotation?'<small>笔记　'+esc(annotation)+'</small>':'')+(begin?'…':'')+esc(src.slice(begin,at))+(word?'<mark>'+esc(src.slice(at,at+word.length))+'</mark>':'')+esc(src.slice(at+word.length,end))+(end<src.length?'…':'')});
+   });
+ });showResults()
+}
+function showResults(){
+ $('hits').textContent=matches.length?'匹配 '+matches.length+' 页　·　打开原页复核表头、列名与脚注':'当前范围无匹配。请试英文原词或改为全部手册，扫描件需先 OCR。';
+ $('results').innerHTML=matches.slice(0,limit).map(({d,j,html})=>'<article><div class="row"><b>'+esc(d.profile?.model||d.name)+'</b>'+link(d,j+1)+'</div><p>'+html+'</p></article>').join('');
+ $('more').hidden=limit>=matches.length
+}
+$('more').onclick=()=>{limit+=16;showResults()};$('q').oninput=find;$('scope').onchange=find;
+cards.forEach((d,i)=>$('device').add(new Option(d.profile.model+' · '+d.profile.rev,i)));
+function dirty(){
+ $('save').disabled=true;$('checks').textContent='';$('inputstatus').textContent='输入有变化，请重新核对';report=''
+}
+function clearInputs(){for(let i of ['obs','net','code','cf','nf'])$(i).value='';dirty();$('inputstatus').textContent='请加载网表和代码'}
+$('clear').onclick=clearInputs;
+for(let i of ['ref','obs','net','code','device'])$(i).oninput=dirty;
+for(let [id,target] of [['nf','net'],['cf','code']])$(id).onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;dirty();$(target).value='';
+ try{if(f.size>2000000)throw Error('文件过大，请粘贴相关片段');let buf=await f.arrayBuffer();let t=new TextDecoder().decode(buf);if(t.includes('\ufffd'))t=new TextDecoder('gb18030').decode(buf);$(target).value=t;dirty()}catch(err){$('checks').textContent=String(err)}
+};
+function run(){
+ dirty();try{
+ const d=cards[$('device').selectedIndex],p=d.profile,r=Core.audit(p,$('ref').value,$('net').value,$('code').value,$('obs').value);
+ const names={err:'冲突',ask:'待核',ok:'相符'};
+ $('checks').innerHTML='<h2>'+r.status+'</h2>'+[...r.rows].sort((a,b)=>['err','ask','ok'].indexOf(a.state)-['err','ask','ok'].indexOf(b.state)).map(x=>'<div class="'+x.state+'"><div class="row"><b>'+names[x.state]+'　'+x.name+'</b>'+link(d,x.page)+'</div>'+esc(x.why)+'</div>').join('')+'<p class="sub">请核对位号、接口电源和目标函数。报告仅覆盖列出的静态项。</p>';
+ $('inputstatus').textContent='已核对 · '+p.model;
+ report=['# '+p.model+' / '+$('ref').value+'　'+r.status,'手册 '+d.name+' 版本 '+p.rev,'SHA-256 '+d.sha,...r.rows.map(x=>names[x.state]+' · '+x.name+'　'+x.why+' 见第 '+x.page+' 页。'),'STM32F1 HAL 接口依据 https://github.com/STMicroelectronics/stm32f1xx-hal-driver/blob/master/Src/stm32f1xx_hal_i2c.c','仅核对输入文本。网名和用户填入的读数不能证明实物接线正确。'].join('\n\n');
+ $('save').disabled=false
+ }catch(e){$('inputstatus').textContent='未完成';$('checks').textContent=String(e.message)}}
+$('go').onclick=run;$('save').onclick=()=>download('核对报告.txt','\ufeff'+report);
+$('sample').onclick=()=>{
+ const d=cards.find(x=>x.profile.model==='BME280')||cards[0];if(!d)return;
+ const p=d.profile;clearInputs();$('device').selectedIndex=cards.indexOf(d);$('ref').value='U3';
+ $('net').value='ref,pin,net\n'+Object.entries(p.pins).map(([n,pin])=>'U3,'+pin+','+(n===p.select?'GND':n==='SDA'||n==='SCL'?'I2C1_'+n:'3V3')).join('\n');
+ $('code').value='#define ADDR7 '+hex(p.addr[1])+'u\n#define REG_ID '+hex(p.reg)+'u\nHAL_I2C_Mem_Read(&hi2c1, ADDR7 << 1,\n    REG_ID, I2C_MEMADD_SIZE_8BIT, &id, 1, 50);';run()
+};
+render();
+if(!cards.length){$('sample').disabled=true;$('go').disabled=true;$('inputstatus').textContent='需先建立核对过的芯片卡'}
+</script></html>

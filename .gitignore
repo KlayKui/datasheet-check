@@ -1,0 +1,20 @@
+# Only source files belong in this repository. Keep local data out.
+*
+!*/
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/demo.cjs
+!/.agents/skills/datasheet-check/SKILL.md
+!/.agents/skills/datasheet-check/agents/openai.yaml
+!/.agents/skills/datasheet-check/scripts/*.py
+!/.agents/skills/datasheet-check/scripts/*.js
+!/.agents/skills/datasheet-check/scripts/*.cjs
+!/.agents/skills/datasheet-check/scripts/profiles.json
+!/.agents/skills/datasheet-check/scripts/workbench.html
+!/示例工程/接线.net
+!/示例工程/正确.c
+!/示例工程/错址.c
+!/tests/*.py
+!/tests/*.cjs
+**/__pycache__/

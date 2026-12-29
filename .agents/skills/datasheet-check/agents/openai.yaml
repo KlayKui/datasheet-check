@@ -1,0 +1,4 @@
+interface:
+  display_name: "芯片手册核对助手"
+  short_description: "按型号定位原厂手册的关键参数和寄存器，生成可复核的上板检查单"
+  default_prompt: "请用 $datasheet-check 核对芯片型号、接口接线和首次读 ID 的步骤，附原始页码。"

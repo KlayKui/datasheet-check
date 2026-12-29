@@ -1,0 +1,101 @@
+[
+  {
+    "vendor": "Bosch",
+    "pins": {
+      "CSB": 2,
+      "SDO": 5,
+      "VDDIO": 6,
+      "SDA": 3,
+      "SCL": 4
+    },
+    "select": "SDO",
+    "cs": "CSB",
+    "addr": [
+      118,
+      119
+    ],
+    "reg": 208,
+    "voltage": "VDD 1.71–3.6 V",
+    "io": "VDDIO 1.2–3.6 V",
+    "model": "BME280",
+    "desc": "温湿度与气压",
+    "rev": "1.24",
+    "id": 96,
+    "pg": {
+      "power": 8,
+      "pin": 38,
+      "addr": 32,
+      "mode": 33,
+      "id": 27,
+      "extra": 26
+    },
+    "tip": "第 26 页是型号对照表。写入湿度设置 0xF2 后，还需写 0xF4 才生效。",
+    "sha": "a2ccdb449fec94380742fe8eec851a11d9bd4142252d332b34682b4deecd7d89"
+  },
+  {
+    "vendor": "Bosch",
+    "pins": {
+      "CSB": 2,
+      "SDO": 5,
+      "VDDIO": 6,
+      "SDA": 3,
+      "SCL": 4
+    },
+    "select": "SDO",
+    "cs": "CSB",
+    "addr": [
+      118,
+      119
+    ],
+    "reg": 208,
+    "voltage": "VDD 1.71–3.6 V",
+    "io": "VDDIO 1.2–3.6 V",
+    "model": "BMP280",
+    "desc": "温度与气压",
+    "rev": "1.26",
+    "id": 88,
+    "pg": {
+      "power": 7,
+      "pin": 34,
+      "addr": 28,
+      "mode": 28,
+      "id": 24,
+      "extra": 24
+    },
+    "tip": "0x58 对应量产版。与 BME280 共享地址范围，不能凭 ACK 推断有湿度功能。",
+    "sha": "473ff27d9df698b4757e36b36209f83b9f637b592c999d5fabe2a9453a488da6"
+  },
+  {
+    "vendor": "ST",
+    "model": "LIS3DH",
+    "desc": "三轴加速度",
+    "rev": "Rev 2",
+    "select": "SA0",
+    "cs": "CS",
+    "pins": {
+      "CS": 8,
+      "SA0": 7,
+      "VDDIO": 1,
+      "SDA": 6,
+      "SCL": 4
+    },
+    "addr": [
+      24,
+      25
+    ],
+    "reg": 15,
+    "id": 51,
+    "voltage": "VDD 1.71–3.6 V",
+    "io": "Vdd_IO 1.71 V 至 Vdd + 0.1 V",
+    "pg": {
+      "power": 12,
+      "pin": 9,
+      "mode": 24,
+      "addr": 25,
+      "id": 34,
+      "extra": 31
+    },
+    "tip": "WHO_AM_I 的默认位为 00110011，即 0x33。SA0 内部上拉，仍需确认外部连接。",
+    "sha": "852bfcf1a993f04cc147f26a26612a22fdc307c234f3e53d2c24c850ad421533"
+  }
+]
