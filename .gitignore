@@ -18,3 +18,4 @@
 !/tests/*.py
 !/tests/*.cjs
 **/__pycache__/
+!/docs/workbench.png

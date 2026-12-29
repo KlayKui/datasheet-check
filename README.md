@@ -1,8 +1,45 @@
-# datasheet-check ｜ 芯片手册核对助手
+# datasheet-check · 用 Codex Skill 查芯片手册、核对接线和驱动
 
-换一块传感器，手册写的是 7 位地址，驱动接口接收的可能是左移后的值。把 PDF、PCB 网表和读 ID 的 C 函数放在一起核对，能直接看到哪条网络、哪一行代码和哪一页手册需要回看。
+我接新传感器时，常常要在几份 PDF 里来回找同一组信息。供电是多少？地址脚接地时该用哪个地址？第一条读命令应该返回什么？换一颗名字相近的芯片，还得重新确认一次。
 
-可以单独使用命令行工具，也可以让 Codex 调用仓库中的 [Skill](.agents/skills/datasheet-check/SKILL.md)。脚本在本机运行，不需要 API 密钥。核对结果来自明确规则，AI 适合整理问题和解释证据。接入外部 AI 前请确认资料的可共享范围。
+我把这套查证步骤做成了 **Codex Skill**。把手册交给 Codex，用一句话提问，就能让它按型号和版次分开查，给出**原厂手册页码、判断依据和下一步的验证方法**。手上还有 PCB 网表和 C 代码时，可以继续核对驱动写的地址和板上接线是否一致。
+
+## 试着问一个具体问题
+
+在这个仓库里打开 Codex，提供两份原厂 PDF，再输入下面这句话。
+
+> $datasheet-check 我在 I²C 地址 0x76 收到了应答。板上可能是 BME280，也可能是 BMP280。该读哪个寄存器区分它们？请分别列出原厂手册的页码。
+
+两款芯片都可能在 `0x76` 应答。复位完成后，读取寄存器 `0xD0` 的一个字节，对照下面的预期值。
+
+| 型号 | 预期读回 | 核对的原厂手册 |
+|---|---|---|
+| BME280 | **0x60** | [Bosch BME280 v1.24，第 27 页](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf#page=27) |
+| BMP280 | **0x58** | [Bosch BMP280 v1.26，第 24 页](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf#page=24) |
+
+这是按两份手册整理的回答示例。实际芯片的读值要上板测。若读取失败，先查通信，再判断型号。
+
+## Skill、本地脚本和网页分别做什么？
+
+| 使用场景 | 怎么用 | 能拿到什么 |
+|---|---|---|
+| 在 Codex 里提问 | [SKILL.md](.agents/skills/datasheet-check/SKILL.md) 告诉 Codex 先核型号和版本，再查原页、选脚本、说明不确定项 | 带页码和适用条件的答复，省去每次重写查阅要求 |
+| 有一批 PDF 经常要翻 | [本地网页](.agents/skills/datasheet-check/scripts/library.py) 把手册建成离线索引 | 跨手册搜索、原页跳转、带版本的笔记，以及支持型号的参数卡 |
+| 想复查板子和代码 | [核对脚本](.agents/skills/datasheet-check/scripts/verify.cjs) 按明确规则比较网表、芯片参数卡和 C 函数 | 具体网络、调用行、期望值和实际传参。无法判断的项单独列出 |
+
+![本地手册库界面，选择 BME280 后，可以查到地址脚、HAL 参数、ID 寄存器、读回值和各项的原始页码](docs/workbench.png)
+
+## 在自己的工程里使用 Skill
+
+1. 克隆仓库并在 Codex 中打开仓库根目录。也可以将整个 [datasheet-check 文件夹](.agents/skills/datasheet-check) 复制到另一个项目的 `.agents/skills/` 下，保留 scripts 和 agents 子目录。若列表没有更新，重启 Codex。可参考 [Codex Skills 说明](https://developers.openai.com/codex/skills/)。
+2. 用 Python 3.10+ 在本仓库执行 `python -m pip install -r requirements.txt` 安装 PDF 检索依赖。运行地址核对示例另需 Node.js 18+。
+3. 输入 `$datasheet-check` 选择 Skill，附上允许使用的手册，或指明本地文件位置。要核对接线时，再提供位号、网表和对应的读函数。
+
+也可以先不准备任何 PDF，在本仓库用下面的提示试跑样例。
+
+> $datasheet-check 请运行 node demo.cjs。对照示例工程里的接线.net、错址.c 和正确.c，解释第 3 行的地址定义为什么会影响第 8 行的调用。不要改文件。
+
+**使用范围**　Skill 描述的是查证方法，可以阅读不同型号的资料。本地自动核对只覆盖下文列出的器件、版本和代码写法。命令行和离线网页可以脱离 Codex 单独运行，不需要 API 密钥。使用 Codex 时，请先确认原理图、代码和资料允许共享的范围。
 
 ## 一分钟复现地址冲突
 
@@ -15,10 +52,10 @@ node demo.cjs
 | 输入 | 核对结果 |
 |---|---|
 | [接线.net](示例工程/接线.net) | U3 的 SDO 接地，7 位地址为 0x76 |
-| [错址.c](示例工程/错址.c) | 第 8 行调用传入 0xEE，接线对应的 STM32F1 HAL 参数为 0xEC |
-| [正确.c](示例工程/正确.c) | 第 8 行传入 0xEC，所查静态项相符 |
+| [错址.c](示例工程/错址.c) | 第 3 行定义 0x77，第 8 行左移后传入 0xEE，接线对应的 STM32F1 HAL 参数为 0xEC |
+| [正确.c](示例工程/正确.c) | 第 3 行改为 0x76，第 8 行传入 0xEC，所查静态项相符 |
 
-这里的 HAL 调用要求将 7 位地址左移一位。请逐个确认自己使用的 API。示例同时验证错误和正确分支，两者都符合预期才返回 0。
+[STM32F1 HAL_I2C_Mem_Read](https://github.com/STMicroelectronics/stm32f1xx-hal-driver/blob/master/Src/stm32f1xx_hal_i2c.c) 要求将 7 位地址左移一位。请逐个确认自己使用的 API。示例同时验证错误和正确分支，两者都符合预期才返回 0。
 
 ## 核对自己的文件
 
